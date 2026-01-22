@@ -1,0 +1,32 @@
+chapters:
+  - chapter: "第 1 章：基本資格"
+    rules:
+      - rule_id: "R1-001"
+        trigger_event: "現金增資申請"
+        severity: "HIGH"
+        inputs_key:
+          - "issuer.listing_status"
+          - "issuer.board_approval_date"
+        description: "檢查上市狀態與董事會決議日期是否齊全。"
+      - rule_id: "R1-002"
+        trigger_event: "現金增資申請"
+        severity: "MEDIUM"
+        inputs_key:
+          - "capital.amount"
+          - "capital.price"
+        description: "檢查增資金額與發行價格是否提供。"
+  - chapter: "第 2 章：股東權益"
+    rules:
+      - rule_id: "R2-001"
+        trigger_event: "現金增資申請"
+        severity: "HIGH"
+        inputs_key:
+          - "shareholders.majority_approval"
+          - "shareholders.meeting_date"
+        description: "檢查股東會表決結果與日期。"
+      - rule_id: "R2-002"
+        trigger_event: "現金增資申請"
+        severity: "LOW"
+        inputs_key:
+          - "issuer.disclosure_report"
+        description: "檢查是否提供公開說明書。"
