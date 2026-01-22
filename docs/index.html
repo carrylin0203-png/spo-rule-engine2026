@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>台灣 SPO/現金增資適法性 Rule Backlog 檢核工具</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <h1>台灣 SPO/現金增資適法性 Rule Backlog 檢核工具</h1>
+      <p>零安裝、可離線使用。上傳 rules.yaml 與 inputs.json，即可取得檢核結果。</p>
+    </header>
+
+    <section class="card">
+      <h2>1. 上傳檔案</h2>
+      <div class="field-grid">
+        <label class="field">
+          <span>規則檔（rules.yaml）</span>
+          <input type="file" id="rulesFile" accept=".yaml,.yml" />
+        </label>
+        <label class="field">
+          <span>案件資料（inputs.json）</span>
+          <input type="file" id="inputsFile" accept=".json" />
+        </label>
+      </div>
+      <div class="actions">
+        <button id="runButton" class="primary">開始檢核</button>
+        <button id="clearButton" class="ghost">清除結果</button>
+      </div>
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <h2>2. 範例檔案下載</h2>
+      <p>下載後可直接上傳檢測。</p>
+      <div class="actions">
+        <a class="link-button" href="rules.sample.yaml" download>下載 rules.sample.yaml</a>
+        <a class="link-button" href="inputs.sample.json" download>下載 inputs.sample.json</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. 檢核結果</h2>
+      <div class="actions">
+        <button id="downloadJson" class="secondary" disabled>下載 rule_results.json</button>
+        <button id="downloadCsv" class="secondary" disabled>下載 rule_results.csv</button>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>chapter</th>
+              <th>rule_id</th>
+              <th>trigger_event</th>
+              <th>severity</th>
+              <th>status</th>
+              <th>missing_data</th>
+              <th>description</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody">
+            <tr>
+              <td colspan="7" class="empty">尚未檢核，請先上傳檔案。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>使用提醒</h2>
+      <ul>
+        <li>目前僅檢查 inputs_key 是否齊全，未進行法規邏輯判斷。</li>
+        <li>支援 dotted key，例如 issuer.listing_status。</li>
+        <li>若規則很多，建議分批檢核避免瀏覽器記憶體過高。</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js" integrity="sha256-5W6FSI0QxZNgX9Do45QYJpI/2KScCEnY3V0J8J0PjUg=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js" integrity="sha256-5B4X6C6U2y9jH9g4W+Av0J6W13wWk7myC1C9Z5xwE0k=" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+</body>
+</html>
